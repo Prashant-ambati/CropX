@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>CropX · Prashant Ambati</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      --ink: #172732;
+      --a: #8c4032;
+      margin: auto;
+      max-width: 1140px;
+      padding: 32px 5vw 48px;
+      color: var(--ink);
+      background: #f7f7f2;
+      font: 16px/1.55 system-ui;
+    }
+    header,
+    footer,
+    .line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer {
+      font:
+        13px/1.6 ui-monospace,
+        monospace;
+    }
+    header {
+      border-bottom: 1px solid #cbd0cb;
+      padding-bottom: 21px;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+    a:hover {
+      color: var(--a);
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 76px);
+      line-height: 1.03;
+      letter-spacing: -0.06em;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.035em;
+      margin: 0 0 12px;
+    }
+    p {
+      margin: 10px 0 20px;
+      max-width: 73ch;
+    }
+    small,
+    footer {
+      color: #495964;
+    }
+    small {
+      display: block;
+    }
+    article {
+      margin: 44px 0 30px;
+    }
+    em {
+      color: var(--a);
+      font: 600 12px monospace;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(245px, 35%) minmax(0, 1fr);
+      gap: 16px;
+    }
+    aside,
+    section {
+      min-width: 0;
+      padding: clamp(16px, 3vw, 32px);
+      border-radius: 18px;
+      background: white;
+      border: 1px solid #dce2de;
+    }
+    section {
+      background: #13232d;
+      color: white;
+      overflow-wrap: anywhere;
+    }
+    section small {
+      color: #c0d1d6;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 18px;
+    }
+    input,
+    select,
+    textarea,
+    button {
+      font: inherit;
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #b5c2c5;
+      border-radius: 8px;
+      margin-top: 6px;
+      color: var(--ink);
+      background: white;
+    }
+    textarea {
+      height: 180px;
+      resize: vertical;
+      font: 14px/1.5 monospace;
+    }
+    input[type='range'] {
+      accent-color: var(--a);
+      padding: 0;
+    }
+    output {
+      float: right;
+      color: var(--a);
+    }
+    button {
+      width: auto;
+      background: var(--a);
+      color: white;
+      cursor: pointer;
+      border: none;
+      padding: 10px 15px;
+      font-weight: 600;
+    }
+    button:hover {
+      filter: brightness(1.18);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    #reset {
+      background: #ecf0ec;
+      color: #1d3734;
+    }
+    strong {
+      display: block;
+      font-size: clamp(26px, 4vw, 49px);
+      letter-spacing: -0.04em;
+      line-height: 1.2;
+      margin: 10px 0 24px;
+      color: #aff3ce;
+    }
+    section .line {
+      font-size: 14px;
+      margin: 14px 0 4px;
+    }
+    i {
+      height: 8px;
+      display: block;
+      background: #344753;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    i b {
+      display: block;
+      height: 100%;
+      background: #91e0c1;
+    }
+    footer {
+      margin-top: 26px;
+    }
+    canvas,
+    svg {
+      width: 100%;
+      display: block;
+      border-radius: 10px;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    #note {
+      margin: 19px 0 0;
+      font-size: 14px;
+      color: #52626a;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .grid button {
+      aspect-ratio: 1;
+      font-size: 32px;
+      background: #28424e;
+      margin: 0;
+    }
+    section button {
+      background: #b7eed5;
+      color: #182d35;
+    }
+    @media (max-width: 710px) {
+      main {
+        display: block;
+      }
+      aside {
+        margin-bottom: 12px;
+      }
+      article {
+        margin: 25px 0 18px;
+      }
+      body {
+        padding: 20px 4vw;
+      }
+    }
+  </style>
+  <header>
+    <a href="https://prashant-ambati.github.io/Prashant-ambati/"
+      >PA / Project index</a
+    >
+    <a href="https://github.com/Prashant-ambati/CropX">View source ↗</a>
+  </header>
+  <article>
+    <em>Neural inference</em>
+    <h1>CropX</h1>
+    <p>
+      Change soil and climate inputs to rank 27 crop labels with the trained
+      CropX network.
+    </p>
+  </article>
+  <main>
+    <aside>
+      <div id="controls"></div>
+      <button id="reset">Reset example</button>
+    </aside>
+    <section id="out" aria-live="polite"></section>
+  </main>
+  <p id="note">
+    Local inference using the repository’s Keras weights and fitted
+    preprocessing statistics. Scores are uncalibrated model outputs.
+    Agricultural decisions require local validation.
+  </p>
+  <footer>Prashant Ambati · IIT Kharagpur</footer>
+  <script type="module" src="./demo.js"></script>
+</html>

@@ -1,5 +1,13 @@
 # CropX Prediction System
 
+**[Try the interactive demo](https://prashant-ambati.github.io/CropX/)** · [Demo source](docs/demo.js) · No sign-in required
+
+Change soil and climate inputs to rank 27 crop labels with the trained CropX network.
+
+Local inference using the repository’s Keras weights and fitted preprocessing statistics. Scores are uncalibrated model outputs. Agricultural decisions require local validation.
+
+Run locally with `python3 -m http.server 8000 --directory docs` and open http://localhost:8000.
+
 A sophisticated deep learning crop recommendation system that provides personalized crop recommendations based on soil conditions and environmental factors.
 
 
