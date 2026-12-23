@@ -219,9 +219,17 @@
       body {
         padding: 20px 4vw;
       }
+    }</style
+  ><link rel="stylesheet" href="studio.css" /><style>
+    body {
+      --tone: #91c7ff;
+      --size: 10vw;
     }
   </style>
   <header>
+    <a href="https://prashant-ambati.github.io/Prashant-ambati/showcases/cropx/"
+      >PA / Showcase ↗</a
+    >
     <a href="https://prashant-ambati.github.io/Prashant-ambati/"
       >PA / Project index</a
     >
@@ -235,6 +243,16 @@
       CropX network.
     </p>
   </article>
+  <div class="ticker" aria-hidden="true">
+    <span>
+      ✳ CropX / Neural inference ✳ CropX / Neural inference ✳ CropX / Neural
+      inference ✳ CropX / Neural inference ✳ CropX / Neural inference ✳ CropX /
+      Neural inference ✳ CropX / Neural inference ✳ CropX / Neural inference ✳
+      CropX / Neural inference ✳ CropX / Neural inference ✳ CropX / Neural
+      inference ✳ CropX / Neural inference ✳ CropX / Neural inference ✳ CropX /
+      Neural inference ✳ CropX / Neural inference ✳ CropX / Neural inference
+    </span>
+  </div>
   <main>
     <aside>
       <div id="controls"></div>
@@ -242,6 +260,31 @@
     </aside>
     <section id="out" aria-live="polite"></section>
   </main>
+  <div id="book" data-app="cropx">
+    <div class="tools">
+      <h2>Run library</h2>
+      <input
+        id="labelRun"
+        placeholder="Run name"
+        maxlength="64"
+        aria-label="Run name"
+      /><button id="pin">Save snapshot</button
+      ><button id="portable">Export JSON</button
+      ><button id="spread">Run CSV</button
+      ><button id="loadRun">Import JSON</button
+      ><input type="file" hidden id="importRun" accept=".json" /><button
+        id="printRun"
+      >
+        Print
+      </button>
+    </div>
+    <span id="status" role="status"
+      >Compare saved reports below. Saved inputs and results stay in this
+      browser. Uploaded images are excluded.</span
+    >
+    <div id="saved"></div>
+  </div>
+  <script type="module" src="library.js"></script>
   <p id="note">
     Local inference using the repository’s Keras weights and fitted
     preprocessing statistics. Scores are uncalibrated model outputs.

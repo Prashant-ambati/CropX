@@ -1,6 +1,6 @@
 # CropX Prediction System
 
-**[Try the interactive demo](https://prashant-ambati.github.io/CropX/)** · [Demo source](docs/demo.js) · No sign-in required
+[Showcase](https://prashant-ambati.github.io/Prashant-ambati/showcases/cropx/) · **[Open live app](https://prashant-ambati.github.io/CropX/)** · [App source](docs/demo.js) · No sign-in required
 
 Change soil and climate inputs to rank 27 crop labels with the trained CropX network.
 
@@ -220,3 +220,7 @@ CropX is a custom neural network with a multi-branch architecture:
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Browser workspace
+
+Use the run library to save up to 12 reports in this browser and compare them side by side. Export a current run as CSV or JSON, or import a JSON report from this app. Reports include entered text and results. Review them before sharing. Uploaded image pixels are excluded.

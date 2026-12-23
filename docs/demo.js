@@ -127,6 +127,7 @@ inputs.forEach((name, i) =>
     0.1,
   ),
 )
+slider('limit', 'Ranked labels', 6, 1, 27)
 function render() {
   let offset = 0
   function layer(a, n, last = false) {
@@ -160,12 +161,17 @@ function render() {
     p
       .map((v, i) => [cfg.labels[i], (100 * v) / sum(p)])
       .sort((a, b) => b[1] - a[1])
-      .slice(0, 6)
+      .slice(0, num('limit'))
       .map(([k, v]) => bar(k, v, 100, v.toFixed(2) + '%'))
       .join('') +
     '<p>Three feature branches · ' +
     weights.length.toLocaleString() +
     ' stored values</p>'
+  const ordered = [...p].sort((a, b) => b - a)
+  out.innerHTML +=
+    '<p>Top two spread · ' +
+    ((100 * (ordered[0] - ordered[1])) / sum(p)).toFixed(2) +
+    ' percentage points</p>'
 }
 
 render()
