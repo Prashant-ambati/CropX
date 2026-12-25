@@ -14,12 +14,15 @@ function saveFile(name, text) {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000)
 }
 function capture() {
+  const output = q('#out') || q('#metrics')
+  if (!output?.textContent.trim() || (q('#out') && !output.querySelector('strong')))
+    throw Error('Wait for a completed result before saving or exporting.')
   const inputs = [
     ...document.querySelectorAll(
       'main aside input,main aside textarea,main aside select,#scenario',
     ),
   ].map((e) => [
-    e.closest('label')?.firstChild.textContent.trim() || e.id || 'Input',
+    e.closest('label')?.firstChild.textContent.trim() || e.getAttribute('aria-label') || e.id || 'Input',
     e.type === 'file' ? e.files[0]?.name || 'Sample' : e.value,
   ])
   const result = ['main section', '#sweep', '#result', '#explanation', '#note']
@@ -100,7 +103,7 @@ function draw() {
         )
           return say('Incompatible inputs.')
         controls.forEach((e, j) => {
-          if (e.type !== 'file') e.value = values[j]
+          e.value = e.type === 'file' ? '' : values[j]
         })
         for (const e of controls)
           if (e.type !== 'file') {
@@ -110,6 +113,10 @@ function draw() {
         document.querySelector('main').scrollIntoView()
         say('Restored inputs and recalculated results.')
       })
+    action('Export JSON', () =>
+      saveFile(book.dataset.app + '-saved.json', JSON.stringify(r, null, 2)),
+    )
+    action('Export CSV', () => exportCSV(r))
     action('Delete', () => {
       runs.splice(i, 1)
       sync()
@@ -157,8 +164,14 @@ q('#portable').onclick = () => {
 }
 q('#spread').onclick = () => {
   try {
-    const r = capture(),
-      cell = (v) =>
+    exportCSV(capture())
+  } catch (e) {
+    say(e.message)
+  }
+}
+function exportCSV(r) {
+  try {
+    const cell = (v) =>
         '"' +
         (/^[\s]*[=+@-]/.test(v) ? "'" : '') +
         v.replaceAll('"', '""') +
